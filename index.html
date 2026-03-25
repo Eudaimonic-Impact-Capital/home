@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eudaimonic Impact Capital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Eudaimonic Impact Capital is a Singapore-based private investment and research company focused on human and planetary flourishing." />
+  <style>
+    :root {
+      --color-bg: #f5f5f3;
+      --color-bg-alt: #ffffff;
+      --color-text: #222222;
+      --color-muted: #666666;
+      --color-primary: #0f3b3d;
+      --color-accent: #c89a4b;
+      --max-width: 960px;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: var(--color-bg-alt);
+      border-bottom: 1px solid #e0e0dd;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Simple circular crest placeholder */
+    .crest {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--color-primary);
+      position: relative;
+    }
+
+    .crest::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      width: 2px;
+      height: 12px;
+      background: var(--color-primary);
+      transform: translateX(-50%);
+      border-radius: 999px;
+    }
+
+    .crest::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border-top: 2px solid var(--color-primary);
+      border-left: 2px solid transparent;
+      border-right: 2px solid transparent;
+      transform: translateX(-50%);
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--color-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-primary);
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      margin: 0 0 0.75rem;
+      color: var(--color-text);
+      font-size: 0.97rem;
+    }
+
+    .muted {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      padding: 2.25rem 0 2rem;
+    }
+
+    .hero-tagline {
+      color: var(--color-primary);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #0b2a2b;
+    }
+
+    .btn-ghost {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15,59,61,0.06);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0,1fr);
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    .card {
+      padding: 1rem 1.1rem;
+      border-radius: 0.6rem;
+      background: var(--color-bg-alt);
+      border: 1px solid #e3e3df;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+      border: 1px solid #e0e0dd;
+      margin-bottom: 0.75rem;
+    }
+
+    .focus-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .focus-list li {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .focus-list li::before {
+      content: "•";
+      color: var(--color-accent);
+      margin-right: 0.35rem;
+    }
+
+    footer {
+      border-top: 1px solid #e0e0dd;
+      background: var(--color-bg-alt);
+      margin-top: 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.1rem 1.25rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--color-muted);
+    }
+
+    .footer-inner a {
+      color: var(--color-muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand-mark">
+      <div class="crest" aria-hidden="true"></div>
+      <div class="brand-name">Eudaimonic Impact Capital</div>
+    </div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">What We Do</a>
+      <a href="#portfolio">Focus</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-layout">
+      <div>
+        <div class="pill">Private investment & research</div>
+        <h1>Capital for human and planetary flourishing.</h1>
+        <p class="hero-tagline">
+          Eudaimonic Impact Capital is a Singapore-based private investment and research company,
+          holding and building ventures across Southeast Asia with a long-term, values-aligned lens.
+        </p>
+        <p class="muted">
+          We combine patient capital with practice-based social research to support ecosystems,
+          enterprises, and places that enable people and communities to thrive.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">Explore our work</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Who we are</h3>
+          <p>
+            Eudaimonic Impact Capital Pte Ltd is a privately held investment holding and research
+            entity. We hold positions in operating companies, partnerships, and special purpose
+            vehicles, while conducting independent research in social impact and human flourishing.
+          </p>
+          <p class="muted">
+            Our name is inspired by <em>eudaimonia</em>—the idea of a life well-lived, aligned with
+            purpose and virtue. Capital, for us, is a means to that end.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Eudaimonic Impact Capital</h2>
+    <p>
+      Eudaimonic Impact Capital is an investment holding and research company incorporated in
+      Singapore. Our primary activities are:
+    </p>
+    <ul class="focus-list">
+      <li>
+        Holding equity interests in operating companies, partnerships, and SPVs across consulting,
+        MSME support, sustainability, and real estate.
+      </li>
+      <li>
+        Conducting social and policy research, including social impact and outcomes measurement, to
+        inform our decisions and contribute to the wider field of practice.
+      </li>
+    </ul>
+    <p>
+      We operate quietly and over long time horizons, partnering with founders, operators, and
+      institutions to build ventures that matter in the real economy.
+    </p>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section id="work">
+    <h2>What We Do</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Investment holdings</h3>
+        <p>
+          We maintain a diversified portfolio of majority and minority positions in:
+        </p>
+        <ul class="focus-list">
+          <li>Ecosystem and advisory platforms that design and launch new ventures.</li>
+          <li>
+            MSME support, finance, and human capital entities that help founders grow sustainably.
+          </li>
+          <li>
+            Sustainability and green technology platforms, including industrial and infrastructure
+            solutions.
+          </li>
+          <li>
+            Real estate and community space vehicles focused on revitalising under-utilised assets.
+          </li>
+          <li>
+            Joint ventures and special purpose vehicles created with aligned partners for specific
+            projects.
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Social impact & flourishing research</h3>
+        <p>
+          Alongside capital deployment, we undertake independent research and experimental
+          development in the social sciences and humanities, including:
+        </p>
+        <ul class="focus-list">
+          <li>Frameworks for understanding and measuring human flourishing.</li>
+          <li>Evaluation of social and environmental impact in real-world ventures.</li>
+          <li>
+            Practice-based insights from venture building, MSME support, and place-based
+            development.
+          </li>
+          <li>
+            Occasional essays and working papers for practitioners, partners, and institutions.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOCUS & PORTFOLIO -->
+  <section id="portfolio">
+    <h2>Focus Areas</h2>
+    <p>
+      We do not publish a full list of our holdings, but our work concentrates on several core
+      themes across Southeast Asia.
+    </p>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Ecosystem platforms & venture building</h3>
+        <p>
+          Platforms that design and launch impact ventures, provide advisory services, and connect
+          capital with entrepreneurs and MSMEs, often in collaboration with universities and
+          ecosystem partners.
+        </p>
+      </div>
+      <div class="card">
+        <h3>MSME support, finance & human capital</h3>
+        <p>
+          Entities that deliver financing, capability-building, and talent solutions to help
+          smaller enterprises formalise, scale, and participate in larger value chains.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Sustainability & green technology</h3>
+        <p>
+          Platforms and SPVs focused on sustainable construction, resource recovery, and other
+          green industrial innovations developed with specialist partners.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Spaces, real estate & place-based development</h3>
+        <p>
+          Vehicles that revitalise under-used properties into mixed-use environments combining
+          living, working, learning, and community, in financially sustainable ways.
+        </p>
+      </div>
+    </div>
+    <p class="muted">
+      Specific holdings are typically shared directly with counterparties and partners on a
+      confidential basis.
+    </p>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <h2>Research & Publications</h2>
+    <p>
+      Eudaimonic Impact Capital undertakes selective research at the intersection of human
+      flourishing, social impact, and real-world venture building.
+    </p>
+    <ul class="focus-list">
+      <li>
+        Human flourishing frameworks tailored to diverse cultural and socio-economic contexts.
+      </li>
+      <li>
+        Applied impact measurement approaches for ventures, funds, and place-based initiatives.
+      </li>
+      <li>
+        Practice-based learning drawn from our own portfolio and collaborations with ecosystem
+        partners.
+      </li>
+    </ul>
+    <p class="muted">
+      Selected publications will be made available on this site over time. For research
+      collaboration or citation enquiries, please get in touch.
+    </p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      We welcome conversations with founders, partners, researchers, and institutions whose work
+      aligns with our focus areas.
+    </p>
+    <p>
+      General and partnership enquiries:<br />
+      <strong>info@eudaimonicimpact.com</strong>
+    </p>
+    <p>
+      Research and publications:<br />
+      <strong>research@eudaimonicimpact.com</strong>
+    </p>
+    <p class="muted">
+      Please note that we may not respond to unsolicited fundraising approaches that fall outside
+      our geographic or thematic focus.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© Eudaimonic Impact Capital Pte Ltd. All rights reserved.</div>
+    <div>Private investment and research company based in Singapore.</div>
+  </div>
+</footer>
+
+</body>
+</html>
